@@ -1,11 +1,10 @@
-<p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img src="assets/header-light.svg" width="100%" alt="吴宇璇 · @wuyuxuan20407-alt · AI Product Manager"></picture><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/section-featured-dark.svg"><img src="assets/section-featured-light.svg" width="100%" alt="Featured Project"></picture><br>
-<a href="https://github.com/wuyuxuan20407-alt/weilan-work"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/featured-dark.svg"><img src="assets/featured-light.svg" width="100%" alt="微澜 Work · 企业办公协同 Agent — weilan-work · View Repo ↗"></picture></a><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/focus-dark.svg"><img src="assets/focus-light.svg" width="100%" alt="Focus: Agent Product Design · Workflow &amp; Prototyping · AI Product Notes"></picture><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/contact-dark.svg"><img src="assets/contact-light.svg" width="100%" alt="Contact"></picture>
-</p>
+## Hi, I'm Yuxuan 👋
 
-<p align="center">
-<a href="mailto:wuyuxuan20407@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg"><img src="assets/btn-email-light.svg"  alt="Email · wuyuxuan20407@gmail.com"></picture></a> &nbsp; <a href="https://github.com/wuyuxuan20407-alt"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-github-dark.svg"><img src="assets/btn-github-light.svg"  alt="GitHub · @wuyuxuan20407-alt"></picture></a>
-</p>
+<a href="https://wuyuxuan20407-alt.github.io/wuyuxuan20407-alt/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/terminal-dark.svg"><img src="assets/terminal-light.svg" width="100%" alt="吴宇璇 · AI Product Manager · 点击终端，打开个人网站"></picture></a>
+
+<p align="center"><sub>点击终端进入个人网站 · <a href="https://wuyuxuan20407-alt.github.io/wuyuxuan20407-alt/">Launch Yuxuan OS ↗</a></sub></p>
+
+我是吴宇璇，AI 产品经理。关注 AI Agent、工作流与交互原型。  
+Building practical AI agents &amp; workflow products.
+
+[Email](mailto:wuyuxuan20407@gmail.com) · [个人网站 ↗](https://wuyuxuan20407-alt.github.io/wuyuxuan20407-alt/)
