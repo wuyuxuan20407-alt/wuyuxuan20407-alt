@@ -181,3 +181,32 @@ nav{gap:14px;font-size:13px}nav a{gap:4px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 #home header{z-index:4}
+
+/* AI 产品项目（视觉图廊上方） */
+#products{position:relative;isolation:isolate;background:linear-gradient(90deg,#ffffff08 1px,transparent 1px) var(--edge) 0/15.8vw 100%,#0b0b0b;padding:max(96px,14svh) var(--edge) max(56px,8svh)}
+.products-head{display:flex;flex-direction:column;gap:18px;padding-bottom:clamp(28px,4svh,48px);border-bottom:1px solid #ffffff2e}
+.products-kicker,.gallery-kicker,.product-meta,.product-tags,.product-slot{font:13px/1.5 ui-monospace,Menlo,monospace;color:var(--dim)}
+.products-kicker,.gallery-kicker{letter-spacing:.1em}
+#products-title{font-size:clamp(40px,6.4vw,112px)}
+.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.6vw,28px);margin-top:clamp(28px,4.5svh,56px)}
+.product-card{display:flex;flex-direction:column;min-height:clamp(300px,42svh,420px);padding:clamp(22px,2vw,34px);border:1px solid var(--rule);background:#0f0f0f;transition:border-color .25s}
+.product-card:not(.placeholder):hover{border-color:#ffffff55}
+.product-meta{display:flex;justify-content:space-between;gap:12px;margin:0 0 clamp(26px,5svh,56px)}
+.product-meta span:first-child{color:#e5b487}
+.product-card h3{margin:0;font-size:clamp(21px,1.7vw,30px);font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.product-desc{margin-top:16px;font-size:clamp(14px,1vw,17px);line-height:1.85;color:#d0cec7}
+.product-tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:22px 0 0;padding:0;font-size:12px}
+.product-tags li{padding:4px 10px;border:1px solid var(--rule);border-radius:20px}
+.product-links{display:flex;flex-wrap:wrap;gap:22px;align-items:center;margin-top:auto;padding-top:28px;font-size:15px}
+.product-links a{border-bottom:1px solid var(--rule);padding-bottom:2px}
+.product-slot{font-size:13px;opacity:.7}
+.product-card.placeholder{border:1px dashed var(--rule);background:none;opacity:.62}
+.gallery-kicker{margin:clamp(48px,8svh,96px) 0 0;padding-top:clamp(22px,3svh,36px);border-top:1px solid #ffffff2e}
+@media(max-width:1000px) and (min-width:761px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+.products-kicker,.gallery-kicker,.product-meta{font-size:11px}
+#products-title{font-size:12vw}
+.product-grid{grid-template-columns:minmax(0,1fr)}
+.product-card{min-height:0}
+.product-meta{margin-bottom:22px}
+}

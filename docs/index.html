@@ -64,7 +64,7 @@ h1{bottom:19%;top:auto;font-size:10.7vw}.cn,.live .cn{font-size:17px;position:st
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="portfolio.css?v=2">
+<link rel="stylesheet" href="portfolio.css?v=3">
 </head>
 <body>
 <main>
@@ -75,7 +75,7 @@ h1{bottom:19%;top:auto;font-size:10.7vw}.cn,.live .cn{font-size:17px;position:st
 </div>
 <header>
 <img class="mark" src="media/mark.svg" alt="">
-<nav aria-label="主页导航"><a href="#work">Work</a><a href="#notes">Notes</a><a href="https://github.com/wuyuxuan20407-alt" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M2 14L14 2M2 2H14V14"/></svg></a><a href="mailto:wuyuxuan20407@gmail.com">Email <svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M2 14L14 2M2 2H14V14"/></svg></a></nav>
+<nav aria-label="主页导航"><a href="#products">Work</a><a href="#notes">Notes</a><a href="https://github.com/wuyuxuan20407-alt" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M2 14L14 2M2 2H14V14"/></svg></a><a href="mailto:wuyuxuan20407@gmail.com">Email <svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M2 14L14 2M2 2H14V14"/></svg></a></nav>
 </header>
 <h1 lang="en">Yuxuan Wu</h1>
 <div class="side">
@@ -84,11 +84,45 @@ h1{bottom:19%;top:auto;font-size:10.7vw}.cn,.live .cn{font-size:17px;position:st
 </div>
 <footer>
 <div class="details"><i></i>@wuyuxuan20407-alt</div>
-<a class="scroll-link" href="#work">Work <span>↓</span></a>
+<a class="scroll-link" href="#products">Work <span>↓</span></a>
 <div class="controls">
 <button id="pause" aria-label="暂停动效" aria-pressed="false"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path class="playing" d="M4 2h2.5v12H4zM10 2h2.5v12H10z"/><path class="paused" d="M3 1l11 7L3 15Z"/></svg></button>
 </div>
 </footer>
+</section>
+
+<!-- AI 产品项目（位于视觉图廊上方；新增项目时复制下方一张 .product-card 并修改内容） -->
+<section id="products" aria-labelledby="products-title">
+  <div class="products-head">
+    <span class="products-kicker">AI Products　/　产品项目</span>
+    <h2 id="products-title">AI 产品项目</h2>
+  </div>
+  <div class="product-grid">
+    <article class="product-card">
+      <p class="product-meta"><span>01</span><span>商品图 Agent</span></p>
+      <h3>造景 · 原生商品图 Agent</h3>
+      <p class="product-desc">原生商品图创作工作台：上传一张商品照片，在同一输入区选择尺寸、场景和数量，通过 Chat 流查看生成步骤，完成后在图片墙中预览和下载。</p>
+      <ul class="product-tags"><li>Dify Chatflow</li><li>实时进度</li><li>图片下载</li></ul>
+      <p class="product-links"><a href="https://github.com/wuyuxuan20407-alt/zaojing-product-studio" target="_blank" rel="noopener">GitHub ↗</a><span class="product-slot">Demo · 待补充</span></p>
+    </article>
+    <article class="product-card">
+      <p class="product-meta"><span>02</span><span>企业办公协同 Agent</span></p>
+      <h3>微澜 Work · 企业办公协同 Agent</h3>
+      <p class="product-desc">B2B 企业办公协同 Agent：从客户拜访到差旅报销，在同一段对话里核对制度、算清预算、生成文件。提交或撤回单据前，由你确认。</p>
+      <ul class="product-tags"><li>工具调用</li><li>写前确认</li><li>离线演示</li></ul>
+      <p class="product-links"><a href="https://github.com/wuyuxuan20407-alt/weilan-work" target="_blank" rel="noopener">GitHub ↗</a><a href="https://weilan-work.vercel.app/" target="_blank" rel="noopener">Demo ↗</a></p>
+    </article>
+    <!-- 预留槽位：有新项目后，用一张 .product-card 替换这张 .product-card.placeholder -->
+    <article class="product-card placeholder" aria-label="预留项目槽位">
+      <p class="product-meta"><span>03</span><span>Next Project</span></p>
+      <h3>即将上线 / 预留槽位</h3>
+      <p class="product-desc">新项目打磨中，后续补充产品简介、Demo 与仓库链接。</p>
+      <ul class="product-tags"><li>标签 · 待补充</li></ul>
+      <p class="product-links"><span class="product-slot">GitHub · 待补充</span><span class="product-slot">Demo · 待补充</span></p>
+    </article>
+    <!-- 以后新增项目：在这里继续添加 .product-card -->
+  </div>
+  <p class="gallery-kicker">Visual Gallery　/　视觉探索</p>
 </section>
 
 <section id="work" aria-labelledby="work-title">

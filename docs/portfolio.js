@@ -92,8 +92,9 @@ projects.forEach((p, i) => {
   });
 });
 orbit.addEventListener("focusout", () => (focused = false));
-orbit.addEventListener("pointerover", (e) => {
-  hover = e.pointerType !== "touch" && !!e.target.closest(".tile");
+// 鼠标悬停在轮播舞台/卡片上时暂停自动旋转；移开后恢复（手动暂停 stopped 时保持暂停）。
+orbit.addEventListener("pointerenter", (e) => {
+  if (e.pointerType !== "touch") hover = true;
 });
 orbit.addEventListener("pointerleave", () => (hover = false));
 function position() {
