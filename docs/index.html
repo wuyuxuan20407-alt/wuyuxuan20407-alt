@@ -64,16 +64,18 @@ h1{bottom:19%;top:auto;font-size:10.7vw}.cn,.live .cn{font-size:17px;position:st
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
-<main id="home" class="live">
+<main>
+<section id="home" class="live" aria-label="个人首页">
 <div class="screen" aria-hidden="true">
 <video muted loop playsinline preload="metadata" poster="media/meadow.jpg" src="media/meadow.mp4"></video>
 <canvas id="ink"></canvas>
 </div>
 <header>
 <img class="mark" src="media/mark.svg" alt="">
-<nav><a href="https://github.com/wuyuxuan20407-alt" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M2 14L14 2M2 2H14V14"/></svg></a><a href="mailto:wuyuxuan20407@gmail.com">Email <svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M2 14L14 2M2 2H14V14"/></svg></a></nav>
+<nav aria-label="主页导航"><a href="#work">Work</a><a href="#notes">Notes</a><a href="https://github.com/wuyuxuan20407-alt" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M2 14L14 2M2 2H14V14"/></svg></a><a href="mailto:wuyuxuan20407@gmail.com">Email <svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M2 14L14 2M2 2H14V14"/></svg></a></nav>
 </header>
 <h1 lang="en">Yuxuan Wu</h1>
 <div class="side">
@@ -82,16 +84,68 @@ h1{bottom:19%;top:auto;font-size:10.7vw}.cn,.live .cn{font-size:17px;position:st
 </div>
 <footer>
 <div class="details"><i></i>@wuyuxuan20407-alt</div>
+<a class="scroll-link" href="#work">Work <span>↓</span></a>
 <div class="controls">
 <button id="pause" aria-label="暂停动效" aria-pressed="false"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path class="playing" d="M4 2h2.5v12H4zM10 2h2.5v12H10z"/><path class="paused" d="M3 1l11 7L3 15Z"/></svg></button>
 </div>
 </footer>
+</section>
+
+<section id="work" aria-labelledby="work-title">
+  <div class="section-top">
+    <a class="index" href="#home" aria-label="返回首页">↑　02 / 03</a>
+    <span class="category">AI 生成图集</span>
+    <div class="view-tools">
+      <button type="button" id="spin" aria-pressed="false">暂停旋转</button>
+      <button type="button" id="switchView" aria-controls="orbit">Grid view</button>
+    </div>
+  </div>
+  <h2 id="work-title">Work</h2>
+  <div id="orbit" role="group" aria-label="视觉图集"></div>
+  <div class="section-bottom">
+    <p class="cue">横向拖动旋转 · 点击查看</p>
+    <a href="#notes">Product Notes　↓</a>
+  </div>
+</section>
+
+<section id="notes" aria-labelledby="notes-title">
+  <div class="section-top">
+    <a class="index" href="#work" aria-label="返回图集">↑　03 / 03</a>
+    <span class="category">产品笔记</span>
+    <a href="#home">Back to top　↑</a>
+  </div>
+  <h2 id="notes-title">Product <span>Notes</span></h2>
+  <div id="entries" aria-label="产品笔记列表"></div>
+  <div class="section-bottom">
+    <a href="mailto:wuyuxuan20407@gmail.com">wuyuxuan20407@gmail.com　↗</a>
+    <a href="https://github.com/wuyuxuan20407-alt">GitHub　↗</a>
+  </div>
+</section>
 </main>
+<aside id="peek" hidden aria-hidden="true"><img alt=""><p></p></aside>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-bar"><span id="count"></span><button id="close" autofocus>关闭　×</button></div>
+  <div class="viewer-body">
+    <div class="copy">
+      <p id="label"></p>
+      <h2 id="viewer-title"></h2>
+      <div id="prose"></div>
+    </div>
+    <img id="cover" alt="">
+  </div>
+  <div class="viewer-bar"><button id="prev">←　上一项</button><button id="next">下一项　→</button></div>
+</dialog>
 <script>
 const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.max(a,Math.min(v,b))
 const home=$('#home'),video=$('video'),motion=matchMedia('(prefers-reduced-motion: reduce)'),narrow=matchMedia('(max-width:760px),(max-aspect-ratio:4/5)')
 let paused=motion.matches
-const running=()=>!paused&&!document.hidden
+let onHome = true
+const running=()=>!paused&&!document.hidden&&onHome&&!$('#viewer').open
+new IntersectionObserver(([entry])=>{
+  onHome=entry.intersectionRatio>0.01
+  if(onHome)reset()
+  sync()
+},{threshold:[0,.01,.02]}).observe(home)
 function sync(){
   if(running()) video.play().catch(()=>{if(video.paused && running()){paused=true;sync()}}); else video.pause()
   $('#pause').setAttribute('aria-pressed',paused)
@@ -288,5 +342,6 @@ function inkSurface() {
 const reset=inkSurface()
 sync()
 </script>
+<script src="portfolio.js"></script>
 </body>
 </html>
