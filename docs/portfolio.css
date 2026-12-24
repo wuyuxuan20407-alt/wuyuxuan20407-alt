@@ -210,3 +210,21 @@ nav{gap:14px;font-size:13px}nav a{gap:4px}
 .product-card{min-height:0}
 .product-meta{margin-bottom:22px}
 }
+
+/* AI 产品项目：主推 2 大卡 + 其余 3 卡 */
+.product-card.featured{border-color:#ffffff47;background:#121212}
+.product-card.featured:not(.placeholder):hover{border-color:#e5b48780}
+.product-meta-right{display:flex;align-items:center;gap:12px;min-width:0}
+.featured-badge{padding:3px 9px;border:1px solid #e5b48773;color:#e5b487;font-size:11px;line-height:1.4;letter-spacing:.06em;white-space:nowrap}
+.product-grid-featured .product-card{min-height:clamp(320px,44svh,440px)}
+.product-grid-featured .product-card h3{font-size:clamp(23px,2vw,34px)}
+.product-grid-secondary{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(16px,1.6vw,28px)}
+.product-grid-secondary .product-card{min-height:clamp(280px,36svh,380px)}
+.product-grid-secondary .product-card h3{font-size:clamp(19px,1.4vw,24px)}
+.product-grid-secondary .product-desc{font-size:clamp(14px,.95vw,16px)}
+@media(max-width:1100px) and (min-width:761px){.product-grid-secondary{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+.product-grid-featured .product-card,.product-grid-secondary .product-card{min-height:0}
+.product-grid-secondary{grid-template-columns:minmax(0,1fr)}
+.featured-badge{font-size:10px;padding:2px 7px}
+}

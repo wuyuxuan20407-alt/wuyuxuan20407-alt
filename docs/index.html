@@ -64,7 +64,7 @@ h1{bottom:19%;top:auto;font-size:10.7vw}.cn,.live .cn{font-size:17px;position:st
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="portfolio.css?v=4">
+<link rel="stylesheet" href="portfolio.css?v=5">
 </head>
 <body>
 <main>
@@ -97,21 +97,23 @@ h1{bottom:19%;top:auto;font-size:10.7vw}.cn,.live .cn{font-size:17px;position:st
     <span class="products-kicker">AI Products　/　产品项目</span>
     <h2 id="products-title">AI 产品项目</h2>
   </div>
-  <div class="product-grid">
-    <article class="product-card">
-      <p class="product-meta"><span>01</span><span>商品图 Agent</span></p>
-      <h3>造景 · 原生商品图 Agent</h3>
-      <p class="product-desc">原生商品图创作工作台：上传一张商品照片，在同一输入区选择尺寸、场景和数量，通过 Chat 流查看生成步骤，完成后在图片墙中预览和下载。</p>
-      <ul class="product-tags"><li>Dify Chatflow</li><li>实时进度</li><li>图片下载</li></ul>
-      <p class="product-links"><a href="https://github.com/wuyuxuan20407-alt/zaojing-product-studio" target="_blank" rel="noopener">GitHub ↗</a><span class="product-slot">Demo · 待补充</span></p>
-    </article>
-    <article class="product-card">
-      <p class="product-meta"><span>02</span><span>企业办公协同 Agent</span></p>
+  <div class="product-grid product-grid-featured">
+    <article class="product-card featured">
+      <p class="product-meta"><span>01</span><span class="product-meta-right"><span class="featured-badge">主推 · Featured</span><span>企业办公协同 Agent</span></span></p>
       <h3>微澜 Work · 企业办公协同 Agent</h3>
       <p class="product-desc">B2B 企业办公协同 Agent：从客户拜访到差旅报销，在同一段对话里核对制度、算清预算、生成文件。提交或撤回单据前，由你确认。</p>
       <ul class="product-tags"><li>工具调用</li><li>写前确认</li><li>离线演示</li></ul>
       <p class="product-links"><a href="https://github.com/wuyuxuan20407-alt/weilan-work" target="_blank" rel="noopener">GitHub ↗</a><a href="https://weilan-work.vercel.app/" target="_blank" rel="noopener">Demo ↗</a></p>
     </article>
+    <article class="product-card featured">
+      <p class="product-meta"><span>02</span><span class="product-meta-right"><span class="featured-badge">主推 · Featured</span><span>B2B 销售作战 Agent</span></span></p>
+      <h3>猎钩 AI · SignalHook AI</h3>
+      <p class="product-desc">一线 B2B 销售的 AI 作战副驾驶与自动档案员：支持微信截图与语音等多模态输入，内置 3 个销售技能（摸底 / 异议 / 复盘）+ RAG + 记忆 + 事实自检。经 30 题黄金评测集 × 3 轮验证，路由准确率 100%（90/90），异议场景交付率 6.7% → 100%。</p>
+      <ul class="product-tags"><li>多模态</li><li>RAG + 记忆</li><li>30 题评测</li></ul>
+      <p class="product-links"><a href="https://github.com/wuyuxuan20407-alt/signalhook-ai" target="_blank" rel="noopener">GitHub ↗</a><span class="product-slot">Demo · 本机运行</span></p>
+    </article>
+  </div>
+  <div class="product-grid product-grid-secondary">
     <article class="product-card">
       <p class="product-meta"><span>03</span><span>Agent 评测平台</span></p>
       <h3>棱镜 Prism · Agent 评测平台</h3>
@@ -126,7 +128,15 @@ h1{bottom:19%;top:auto;font-size:10.7vw}.cn,.live .cn{font-size:17px;position:st
       <ul class="product-tags"><li>绿氢可研</li><li>页级 RAG 溯源</li><li>Word 导出</li></ul>
       <p class="product-links"><a href="https://github.com/wuyuxuan20407-alt/qingyan-h2-agent" target="_blank" rel="noopener">GitHub ↗</a><span class="product-slot">Demo · 本机运行</span></p>
     </article>
-    <!-- 以后新增项目：在这里继续添加 .product-card -->
+    <article class="product-card">
+      <p class="product-meta"><span>05</span><span>商品图 Agent</span></p>
+      <h3>造景 · 原生商品图 Agent</h3>
+      <p class="product-desc">原生商品图创作工作台：上传一张商品照片，在同一输入区选择尺寸、场景和数量，通过 Chat 流查看生成步骤，完成后在图片墙中预览和下载。</p>
+      <ul class="product-tags"><li>Dify Chatflow</li><li>实时进度</li><li>图片下载</li></ul>
+      <p class="product-links"><a href="https://github.com/wuyuxuan20407-alt/zaojing-product-studio" target="_blank" rel="noopener">GitHub ↗</a><span class="product-slot">Demo · 待补充</span></p>
+    </article>
+  </div>
+  <!-- 以后新增项目：在这里继续添加 .product-card -->
   </div>
   <p class="gallery-kicker">Visual Gallery　/　视觉探索</p>
 </section>
