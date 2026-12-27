@@ -255,7 +255,7 @@ nav svg{height:.8em;width:.8em}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="portfolio.css?v=9">
+<link rel="stylesheet" href="portfolio.css?v=10">
 </head>
 <body>
 <main>
@@ -423,8 +423,27 @@ nav svg{height:.8em;width:.8em}
   </div>
   <div class="viewer-bar"><button id="prev">←　上一项</button><button id="next">下一项　→</button></div>
 </dialog>
+<dialog id="note-reader" aria-labelledby="note-reader-title">
+  <div class="note-reader-bar">
+    <span id="note-reader-count"></span>
+    <div class="note-reader-actions">
+      <a class="note-source-btn" id="note-reader-source" href="https://mp.weixin.qq.com/" target="_blank" rel="noopener noreferrer">去公众号阅读原文 ↗</a>
+      <button type="button" id="note-reader-close">关闭　×</button>
+    </div>
+  </div>
+  <article class="note-reader-body">
+    <p id="note-reader-meta"></p>
+    <h2 id="note-reader-title"></h2>
+    <div id="note-reader-prose"></div>
+  </article>
+  <div class="note-reader-bar note-reader-foot">
+    <button type="button" id="note-reader-prev">←　上一篇</button>
+    <a class="note-source-btn" id="note-reader-source-foot" href="https://mp.weixin.qq.com/" target="_blank" rel="noopener noreferrer">去公众号阅读原文 ↗</a>
+    <button type="button" id="note-reader-next">下一篇　→</button>
+  </div>
+</dialog>
 <script>const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.max(a,Math.min(v,b)),motion=matchMedia('(prefers-reduced-motion: reduce)'),narrow=matchMedia('(max-width:760px),(max-aspect-ratio:4/5)');</script>
 <script src="hero-fx.js"></script>
-<script src="portfolio.js?v=9"></script>
+<script src="portfolio.js?v=10"></script>
 </body>
 </html>
