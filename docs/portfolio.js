@@ -290,3 +290,101 @@ notes.forEach((note,i)=>{
 window.addEventListener('scroll',hidePeek,{passive:true});
 window.addEventListener('resize',hidePeek);
 motion.addEventListener('change',()=>{setRotation(motion.matches);hidePeek()});
+
+
+/* Page 2 (#products): staggered scroll reveal, pointer-tracking spotlight, real UI lightbox */
+(() => {
+  const section = document.getElementById("products");
+  if (!section) return;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const items = [section.querySelector(".products-head"), ...section.querySelectorAll(".product-card")].filter(Boolean);
+
+  // A. Staggered scroll reveal. Hidden state only applies once JS adds .p2-reveal,
+  // so without JS (or with reduced motion) everything stays visible.
+  if (!reduce.matches && "IntersectionObserver" in window) {
+    items.forEach((el, i) => el.style.setProperty("--p2-delay", Math.min(i, 5) * 70 + "ms"));
+    section.classList.add("p2-reveal");
+    const reveal = (el) => el.classList.add("is-in");
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+          reveal(entry.target);
+          io.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    items.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      // already on screen or scrolled past on load: show immediately
+      if (r.top < innerHeight * 0.94) reveal(el);
+      else io.observe(el);
+    });
+    reduce.addEventListener("change", () => {
+      if (reduce.matches) { items.forEach(reveal); io.disconnect(); }
+    });
+  }
+
+  // B. Pointer-tracking hairline spotlight
+  const fine = matchMedia("(hover: hover) and (pointer: fine)");
+  section.querySelectorAll(".product-card").forEach((card) => {
+    let frame = 0, px = 0, py = 0;
+    card.addEventListener("pointermove", (e) => {
+      if (!fine.matches || e.pointerType === "touch") return;
+      const r = card.getBoundingClientRect();
+      px = e.clientX - r.left; py = e.clientY - r.top;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        card.style.setProperty("--mx", px.toFixed(1) + "px");
+        card.style.setProperty("--my", py.toFixed(1) + "px");
+      });
+    }, { passive: true });
+    card.addEventListener("pointerleave", () => {
+      if (frame) { cancelAnimationFrame(frame); frame = 0; }
+    });
+  });
+
+  // C. Flagship real UI lightbox
+  const lb = document.getElementById("product-lightbox");
+  if (!lb || typeof lb.showModal !== "function") return;
+  const lbImg = lb.querySelector("#product-lightbox-img");
+  const lbTitle = lb.querySelector("#product-lightbox-title");
+  const lbDemo = lb.querySelector("#product-lightbox-demo");
+  let opener = null;
+  section.querySelectorAll(".product-preview-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      opener = btn;
+      const title = btn.dataset.title || "";
+      lbImg.src = btn.dataset.preview;
+      lbImg.alt = title + " 真实界面";
+      lbTitle.textContent = title;
+      lbDemo.href = btn.dataset.demo || "#";
+      lb.showModal();
+    });
+  });
+  lb.querySelector("#product-lightbox-close").addEventListener("click", () => lb.close());
+  lb.addEventListener("click", (e) => {
+    // backdrop click: the dialog box itself only contains the bar and the stage
+    if (e.target === lb) lb.close();
+  });
+  lb.addEventListener("close", () => { opener?.focus({ preventScroll: true }); });
+})();
+
+/* Page 1 -> Page 2 curtain transition: scroll progress -> --hero-exit (0..1) */
+(() => {
+  const root = document.documentElement;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    if (reduce.matches) { root.style.setProperty("--hero-exit", "0"); return; }
+    const span = Math.max(1, innerHeight * 0.92);
+    const p = Math.max(0, Math.min(1, scrollY / span));
+    root.style.setProperty("--hero-exit", p.toFixed(4));
+  };
+  const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener("scroll", request, { passive: true });
+  addEventListener("resize", request);
+  reduce.addEventListener("change", request);
+  update();
+})();

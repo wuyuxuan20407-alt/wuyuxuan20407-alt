@@ -255,11 +255,12 @@ nav svg{height:.8em;width:.8em}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="portfolio.css?v=7">
+<link rel="stylesheet" href="portfolio.css?v=9">
 </head>
 <body>
 <main>
 <section id="home" aria-label="个人首页">
+  <div class="hero-depth">
   <div class="hero-band" aria-hidden="true">
     <canvas id="ascii-band"></canvas>
     <div class="hero-band-fade"></div>
@@ -296,6 +297,7 @@ nav svg{height:.8em;width:.8em}
       <button id="pause" type="button" aria-label="暂停动效" aria-pressed="false"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path class="playing" d="M4 2h2.5v12H4zM10 2h2.5v12H10z"/><path class="paused" d="M3 1l11 7L3 15Z"/></svg></button>
     </div>
   </footer>
+  </div>
 </section>
 
 <!-- AI 产品项目（位于视觉图廊上方；新增项目时复制下方一张 .product-card 并修改内容） -->
@@ -310,14 +312,28 @@ nav svg{height:.8em;width:.8em}
       <h3>通销智绘 3.0 · TelePitch Studio</h3>
       <p class="product-desc">面向通信运营商代理商的 AIGC 营销与售前副驾驶：覆盖上游政策核对与红线拦截、营销策划、创意海报工坊（生图只出无字底图，程序叠字防报错价）、售前答疑与携转对比、销量账本与阶梯佣金议价。多模型评测中 DeepSeek 工具命中率 100%（24/24）、红线拦截率 100%（18/18）。</p>
       <ul class="product-tags"><li>通信营销</li><li>海报工坊</li><li>售前与议价</li></ul>
-      <p class="product-links"><a href="https://github.com/wuyuxuan20407-alt/telepitch-studio" target="_blank" rel="noopener">GitHub ↗</a><a href="https://telepitch-studio.apps.grok.bot" target="_blank" rel="noopener">Demo ↗</a></p>
+      <figure class="product-preview">
+        <button type="button" class="product-preview-btn" data-preview="assets/preview-telepitch.webp" data-title="通销智绘 3.0 · TelePitch Studio" data-demo="https://telepitch-studio.apps.grok.bot" aria-haspopup="dialog" aria-label="查看通销智绘 3.0 · TelePitch Studio真实界面大图">
+          <img src="assets/preview-telepitch.webp" alt="通销智绘 3.0 · TelePitch Studio 营销工作台真实界面" width="1920" height="1200" loading="lazy" decoding="async">
+          <span class="product-preview-zoom" aria-hidden="true">查看大图　⤢</span>
+        </button>
+        <figcaption><span>真实界面 · Live UI</span><span>营销工作台</span></figcaption>
+      </figure>
+      <p class="product-links"><a href="https://github.com/wuyuxuan20407-alt/telepitch-studio" target="_blank" rel="noopener">GitHub <span class="arr" aria-hidden="true">↗</span></a><a href="https://telepitch-studio.apps.grok.bot" target="_blank" rel="noopener">Demo <span class="arr" aria-hidden="true">↗</span></a></p>
     </article>
     <article class="product-card featured">
       <p class="product-meta"><span>02</span><span class="product-meta-right"><span class="featured-badge">主推 · Featured</span><span>B2B 销售作战 Agent</span></span></p>
       <h3>猎钩 AI · SignalHook AI</h3>
       <p class="product-desc">一线 B2B 销售的 AI 作战副驾驶与自动档案员：支持微信截图与语音等多模态输入，内置 3 个销售技能（摸底 / 异议 / 复盘）+ RAG + 记忆 + 事实自检。经 30 题黄金评测集 × 3 轮验证，路由准确率 100%（90/90），异议场景交付率 6.7% → 100%。</p>
       <ul class="product-tags"><li>多模态</li><li>RAG + 记忆</li><li>30 题评测</li></ul>
-      <p class="product-links"><a href="https://github.com/wuyuxuan20407-alt/signalhook-ai" target="_blank" rel="noopener">GitHub ↗</a><a href="https://signalhook.apps.grok.bot" target="_blank" rel="noopener">Demo ↗</a></p>
+      <figure class="product-preview">
+        <button type="button" class="product-preview-btn" data-preview="assets/preview-signalhook.webp" data-title="猎钩 AI · SignalHook AI" data-demo="https://signalhook.apps.grok.bot" aria-haspopup="dialog" aria-label="查看猎钩 AI · SignalHook AI真实界面大图">
+          <img src="assets/preview-signalhook.webp" alt="猎钩 AI · SignalHook AI 销售作战台真实界面" width="1920" height="1200" loading="lazy" decoding="async">
+          <span class="product-preview-zoom" aria-hidden="true">查看大图　⤢</span>
+        </button>
+        <figcaption><span>真实界面 · Live UI</span><span>销售作战台</span></figcaption>
+      </figure>
+      <p class="product-links"><a href="https://github.com/wuyuxuan20407-alt/signalhook-ai" target="_blank" rel="noopener">GitHub <span class="arr" aria-hidden="true">↗</span></a><a href="https://signalhook.apps.grok.bot" target="_blank" rel="noopener">Demo <span class="arr" aria-hidden="true">↗</span></a></p>
     </article>
   </div>
   <div class="product-grid product-grid-secondary">
@@ -326,31 +342,41 @@ nav svg{height:.8em;width:.8em}
       <h3>微澜 Work · 企业办公协同 Agent</h3>
       <p class="product-desc">B2B 企业办公协同 Agent：从客户拜访到差旅报销，在同一段对话里核对制度、算清预算、生成文件。提交或撤回单据前，由你确认。</p>
       <ul class="product-tags"><li>工具调用</li><li>写前确认</li><li>离线演示</li></ul>
-      <p class="product-links"><a href="https://github.com/wuyuxuan20407-alt/weilan-work" target="_blank" rel="noopener">GitHub ↗</a><a href="https://weilan-work.vercel.app/" target="_blank" rel="noopener">Demo ↗</a></p>
+      <p class="product-links"><a href="https://github.com/wuyuxuan20407-alt/weilan-work" target="_blank" rel="noopener">GitHub <span class="arr" aria-hidden="true">↗</span></a><a href="https://weilan-work.vercel.app/" target="_blank" rel="noopener">Demo <span class="arr" aria-hidden="true">↗</span></a></p>
     </article>
     <article class="product-card">
       <p class="product-meta"><span>04</span><span>Agent 评测平台</span></p>
       <h3>棱镜 Prism · Agent 评测平台</h3>
       <p class="product-desc">从需求文档到上线门禁的本地化 AI Agent 评测工作台：覆盖 7 步评测闭环、规则与 LLM 裁判校准、5 项上线门禁与 Bad Case 归因回流。</p>
       <ul class="product-tags"><li>评测闭环</li><li>LLM 裁判</li><li>上线门禁</li></ul>
-      <p class="product-links"><a href="https://github.com/wuyuxuan20407-alt/prism-agent-eval" target="_blank" rel="noopener">GitHub ↗</a><a href="https://prism-eval.apps.grok.bot" target="_blank" rel="noopener">Demo ↗</a></p>
+      <p class="product-links"><a href="https://github.com/wuyuxuan20407-alt/prism-agent-eval" target="_blank" rel="noopener">GitHub <span class="arr" aria-hidden="true">↗</span></a><a href="https://prism-eval.apps.grok.bot" target="_blank" rel="noopener">Demo <span class="arr" aria-hidden="true">↗</span></a></p>
     </article>
     <article class="product-card">
       <p class="product-meta"><span>05</span><span>氢能可研 Agent</span></p>
       <h3>氢研 · 氢能可研报告工作台</h3>
       <p class="product-desc">面向绿氢与新能源行业研究员的可研报告起草工作台：支持 9 大标准章节大纲确认、团队资料库页级 RAG 溯源、Markdown 表格排版与 Word 导出。</p>
       <ul class="product-tags"><li>绿氢可研</li><li>页级 RAG 溯源</li><li>Word 导出</li></ul>
-      <p class="product-links"><a href="https://github.com/wuyuxuan20407-alt/qingyan-h2-agent" target="_blank" rel="noopener">GitHub ↗</a><a href="https://qingyan-h2.apps.grok.bot" target="_blank" rel="noopener">Demo ↗</a></p>
+      <p class="product-links"><a href="https://github.com/wuyuxuan20407-alt/qingyan-h2-agent" target="_blank" rel="noopener">GitHub <span class="arr" aria-hidden="true">↗</span></a><a href="https://qingyan-h2.apps.grok.bot" target="_blank" rel="noopener">Demo <span class="arr" aria-hidden="true">↗</span></a></p>
     </article>
     <article class="product-card">
       <p class="product-meta"><span>06</span><span>商品图 Agent</span></p>
       <h3>造景 · 原生商品图 Agent</h3>
       <p class="product-desc">原生商品图创作工作台：上传一张商品照片，在同一输入区选择尺寸、场景和数量，通过 Chat 流查看生成步骤，完成后在图片墙中预览和下载。</p>
       <ul class="product-tags"><li>Dify Chatflow</li><li>实时进度</li><li>图片下载</li></ul>
-      <p class="product-links"><a href="https://github.com/wuyuxuan20407-alt/zaojing-product-studio" target="_blank" rel="noopener">GitHub ↗</a><a href="https://zaojing-studio.apps.grok.bot" target="_blank" rel="noopener">Demo ↗</a></p>
+      <p class="product-links"><a href="https://github.com/wuyuxuan20407-alt/zaojing-product-studio" target="_blank" rel="noopener">GitHub <span class="arr" aria-hidden="true">↗</span></a><a href="https://zaojing-studio.apps.grok.bot" target="_blank" rel="noopener">Demo <span class="arr" aria-hidden="true">↗</span></a></p>
     </article>
   </div>
   <p class="gallery-kicker">Visual Gallery　/　视觉探索</p>
+<dialog id="product-lightbox" class="product-lightbox" aria-labelledby="product-lightbox-title">
+  <div class="product-lightbox-bar">
+    <p class="product-lightbox-title"><span>真实界面</span><strong id="product-lightbox-title"></strong></p>
+    <div class="product-lightbox-actions">
+      <a id="product-lightbox-demo" href="#" target="_blank" rel="noopener">打开在线 Demo <span class="arr" aria-hidden="true">↗</span></a>
+      <button type="button" id="product-lightbox-close" aria-label="关闭预览">关闭　×</button>
+    </div>
+  </div>
+  <div class="product-lightbox-stage"><img id="product-lightbox-img" alt=""></div>
+</dialog>
 </section>
 
 <section id="work" aria-labelledby="work-title">
@@ -399,6 +425,6 @@ nav svg{height:.8em;width:.8em}
 </dialog>
 <script>const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.max(a,Math.min(v,b)),motion=matchMedia('(prefers-reduced-motion: reduce)'),narrow=matchMedia('(max-width:760px),(max-aspect-ratio:4/5)');</script>
 <script src="hero-fx.js"></script>
-<script src="portfolio.js"></script>
+<script src="portfolio.js?v=9"></script>
 </body>
 </html>
