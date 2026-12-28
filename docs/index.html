@@ -255,12 +255,13 @@ nav svg{height:.8em;width:.8em}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="portfolio.css?v=10">
+<link rel="stylesheet" href="portfolio.css?v=11">
 </head>
 <body>
 <main>
 <section id="home" aria-label="个人首页">
   <div class="hero-depth">
+  <canvas id="space-field" aria-hidden="true"></canvas>
   <div class="hero-band" aria-hidden="true">
     <canvas id="ascii-band"></canvas>
     <div class="hero-band-fade"></div>
@@ -300,7 +301,7 @@ nav svg{height:.8em;width:.8em}
   </div>
 </section>
 
-<!-- AI 产品项目（位于视觉图廊上方；新增项目时复制下方一张 .product-card 并修改内容） -->
+<!-- AI 产品项目（新增项目时复制下方一张 .product-card 并修改内容） -->
 <section id="products" aria-labelledby="products-title">
   <div class="products-head">
     <span class="products-kicker">AI Products　/　产品项目</span>
@@ -366,7 +367,7 @@ nav svg{height:.8em;width:.8em}
       <p class="product-links"><a href="https://github.com/wuyuxuan20407-alt/zaojing-product-studio" target="_blank" rel="noopener">GitHub <span class="arr" aria-hidden="true">↗</span></a><a href="https://zaojing-studio.apps.grok.bot" target="_blank" rel="noopener">Demo <span class="arr" aria-hidden="true">↗</span></a></p>
     </article>
   </div>
-  <p class="gallery-kicker">Visual Gallery　/　视觉探索</p>
+
 <dialog id="product-lightbox" class="product-lightbox" aria-labelledby="product-lightbox-title">
   <div class="product-lightbox-bar">
     <p class="product-lightbox-title"><span>真实界面</span><strong id="product-lightbox-title"></strong></p>
@@ -379,26 +380,8 @@ nav svg{height:.8em;width:.8em}
 </dialog>
 </section>
 
-<section id="work" aria-labelledby="work-title">
-  <div class="section-top">
-    <a class="index" href="#home" aria-label="返回首页">↑　02 / 03</a>
-    <span class="category">AI 生成图集</span>
-    <div class="view-tools">
-      <button type="button" id="spin" aria-pressed="false">暂停旋转</button>
-      <button type="button" id="switchView" aria-controls="orbit">Grid view</button>
-    </div>
-  </div>
-  <h2 id="work-title">Work</h2>
-  <div id="orbit" role="group" aria-label="视觉图集"></div>
-  <div class="section-bottom">
-    <p class="cue">横向拖动旋转 · 点击查看</p>
-    <a href="#notes">Product Notes　↓</a>
-  </div>
-</section>
-
 <section id="notes" aria-labelledby="notes-title">
   <div class="section-top">
-    <a class="index" href="#work" aria-label="返回图集">↑　03 / 03</a>
     <span class="category">产品笔记</span>
     <a href="#home">Back to top　↑</a>
   </div>
@@ -410,19 +393,6 @@ nav svg{height:.8em;width:.8em}
   </div>
 </section>
 </main>
-<aside id="peek" hidden aria-hidden="true"><img alt=""><p></p></aside>
-<dialog id="viewer" aria-labelledby="viewer-title">
-  <div class="viewer-bar"><span id="count"></span><button id="close" autofocus>关闭　×</button></div>
-  <div class="viewer-body">
-    <div class="copy">
-      <p id="label"></p>
-      <h2 id="viewer-title"></h2>
-      <div id="prose"></div>
-    </div>
-    <img id="cover" alt="">
-  </div>
-  <div class="viewer-bar"><button id="prev">←　上一项</button><button id="next">下一项　→</button></div>
-</dialog>
 <dialog id="note-reader" aria-labelledby="note-reader-title">
   <div class="note-reader-bar">
     <span id="note-reader-count"></span>
@@ -444,6 +414,6 @@ nav svg{height:.8em;width:.8em}
 </dialog>
 <script>const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.max(a,Math.min(v,b)),motion=matchMedia('(prefers-reduced-motion: reduce)'),narrow=matchMedia('(max-width:760px),(max-aspect-ratio:4/5)');</script>
 <script src="hero-fx.js"></script>
-<script src="portfolio.js?v=10"></script>
+<script src="portfolio.js?v=11"></script>
 </body>
 </html>
