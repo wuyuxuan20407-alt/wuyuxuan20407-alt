@@ -1,4 +1,21 @@
 "use strict";
+const work = $("#work"), viewer = $("#viewer"), peek = $("#peek");
+const front = () => !viewer.open && !document.hidden;
+const projects = [
+  ["01","余晖","雪峰映着粉色的晚霞"],
+  ["03","流银","弯曲的银色金属表面"],
+  ["07","极光","极光映在平静的湖面"],
+  ["06","错位","红色与奶油色几何构图"],
+  ["09","悬挑","阳光下的混凝土住宅"],
+  ["14","林间","晨雾中的森林"],
+  ["04","蓝调","蓝色背景上的运动鞋"],
+  ["08","云上","云海之上的岩石山峰"],
+  ["11","焰","红色织物的褶皱"],
+  ["12","镜湖","水面倒映着玻璃建筑"],
+  ["10","回环","黑白相间的流动条纹"],
+  ["13","轨迹","纸面上的红黑几何构图"]
+].map(([id,name,alt])=>({name,alt,image:'media/work/'+id+'.jpg',label:'AI 生成图集'}));
+
 const notes = [
   {
     "date": "2026.12.20",
@@ -1135,6 +1152,241 @@ const notes = [
     ]
   }
 ];
+let stopped=motion.matches;
+function setRotation(value){
+  stopped=value;
+  $("#spin").textContent=stopped?"继续旋转":"暂停旋转";
+  $("#spin").setAttribute('aria-pressed',String(stopped));
+}
+setRotation(stopped);
+$("#spin").onclick=()=>{velocity=0;setRotation(!stopped)};
+
+const orbit = $("#orbit"),
+  toggle = $("#switchView"),
+  cards = [];
+let spin = -0.045,
+  velocity = 0,
+  drag = null,
+  visible = false,
+  flat = false,
+  hover = false,
+  focused = false;
+let lastTick = 0,
+  unit = 0,
+  blockedUntil = 0;
+const tau = Math.PI * 2;
+projects.forEach((p, i) => {
+  const card = document.createElement("button"),
+    img = new Image();
+  card.className = "tile";
+  card.setAttribute("aria-label", p.name);
+  img.alt = p.alt;
+  img.loading = "lazy";
+  img.src = p.image;
+  img.draggable = false;
+  card.append(img);
+  card.title = p.name;
+  orbit.append(card);
+  cards.push(card);
+  card.addEventListener("click", (e) => {
+    if (e.detail && performance.now() < blockedUntil) return;
+    showViewer(projects, i, card);
+  });
+  card.addEventListener("focus", () => {
+    if (!flat && card.matches(":focus-visible")) {
+      focused = true;
+      velocity = 0;
+      spin = (-(i - 1) * tau) / projects.length;
+      position();
+    }
+  });
+});
+orbit.addEventListener("focusout", () => (focused = false));
+// 鼠标悬停在轮播舞台/卡片上时暂停自动旋转；移开后恢复（手动暂停 stopped 时保持暂停）。
+orbit.addEventListener("pointerenter", (e) => {
+  if (e.pointerType !== "touch") hover = true;
+});
+orbit.addEventListener("pointerleave", () => (hover = false));
+function position() {
+  if (flat) return;
+  // Coordinates on a tilted spherical band, projected in a shared perspective.
+  const radius = unit * 0.393,
+    amp = Math.min(
+      work.clientHeight * 0.235,
+      unit * (narrow.matches ? 0.296 : 0.172),
+    );
+  for (let i = 0; i < cards.length; i++) {
+    const a = spin + ((i - 1) * tau) / cards.length;
+    const s = Math.sin(a),
+      c = Math.cos(a),
+      card = cards[i];
+    const x = radius * s,
+      y = amp * (c - 0.29) + unit * (0.016 * Math.sin(i * 2.3) + 0.016 * s);
+    const z = radius * c;
+    // Keep the back hemisphere facing the viewer, while the sides foreshorten.
+    const turn = (a * 180) / Math.PI + (c < radius / (unit * 1.23) ? 180 : 0);
+    card.style.transform =
+      "translate(-50%,-50%) perspective(" +
+      unit * 1.23 +
+      "px) translate3d(" +
+      x +
+      "px," +
+      y +
+      "px," +
+      z +
+      "px) rotateY(" +
+      turn +
+      "deg) rotateZ(" +
+      (3 * Math.cos(i * 4) + 4 * s * c) +
+      "deg)";
+    card.style.zIndex = c > 0.07 ? 3 : 1;
+    card.style.opacity = String(0.89 + 0.11 * c);
+  }
+}
+function layout() {
+  unit = parseFloat(getComputedStyle(cards[0]).width) / 0.138;
+  position();
+}
+function view(grid) {
+  flat = grid;
+  const top = work.getBoundingClientRect().top;
+  work.classList.toggle("flat", flat);
+  if(top < -1 && top > -work.scrollHeight) work.scrollIntoView({behavior:"instant"});
+  toggle.textContent = flat ? "3D view" : "Grid view";
+  $("#spin").hidden=flat;
+  if(!flat) $("#orbit").scrollTop=0;
+  if (!flat) layout();
+}
+const supportsOrbit =
+  CSS.supports("perspective", "900px") && projects.length >= 6;
+toggle.hidden = !supportsOrbit;
+const fallback = () => motion.matches || !supportsOrbit;
+view(fallback());
+toggle.onclick = () => view(!flat);
+motion.addEventListener("change", () => view(fallback()));
+new ResizeObserver(() => {
+  if (!flat) layout();
+}).observe(orbit);
+new IntersectionObserver(
+  ([e]) => {
+    visible = e.isIntersecting;
+  },
+  { threshold: 0.06 },
+).observe(work);
+
+function rotate(now) {
+  const dt = Math.min(40, now - lastTick);
+  lastTick = now;
+  if (visible && !stopped && front() && !flat && !drag && !focused) {
+    const base = stopped || hover ? 0 : 0.000116;
+    velocity += (base - velocity) * (1 - Math.exp(-dt / 300));
+    if (Math.abs(velocity) > 0.0000001) {
+      spin += velocity * dt;
+      position();
+    }
+  }
+  requestAnimationFrame(rotate);
+}
+requestAnimationFrame(rotate);
+orbit.addEventListener("pointerdown", (e) => {
+  if (flat || e.button !== 0 || !e.isPrimary) return;
+  focused = false;
+  blockedUntil = 0;
+  drag = {
+    id: e.pointerId,
+    x: e.clientX,
+    y: e.clientY,
+    last: e.clientX,
+    t: e.timeStamp,
+    moved: false,
+  };
+  velocity = 0;
+});
+orbit.addEventListener("pointermove", (e) => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const dx = e.clientX - drag.x,
+    dy = e.clientY - drag.y;
+  if (!drag.moved) {
+    if (
+      Math.abs(dx) < 6 ||
+      (e.pointerType === "touch" && Math.abs(dx) < Math.abs(dy))
+    )
+      return;
+    drag.moved = true;
+    orbit.setPointerCapture(e.pointerId);
+    orbit.classList.add("dragging");
+  }
+  const change = ((e.clientX - drag.last) * 3.8) / unit;
+  spin += change;
+  velocity = clamp(
+    0.55 * velocity + (0.45 * change) / Math.max(6, e.timeStamp - drag.t),
+    -0.007,
+    0.007,
+  );
+  drag.last = e.clientX;
+  drag.t = e.timeStamp;
+  position();
+});
+function release(e) {
+  if (!drag || e.pointerId !== drag.id) return;
+  if (drag.moved) blockedUntil = performance.now() + 250;
+  if (e.timeStamp - drag.t > 110 || motion.matches || stopped) velocity = 0;
+  drag = null;
+  orbit.classList.remove("dragging");
+}
+window.addEventListener("pointerup", release);
+window.addEventListener("pointercancel", release);
+
+const fmt=n=>String(n).padStart(2,'0');
+let collection, selected, previous;
+function renderItem(){
+  const entry=collection[selected], reading=collection===notes;
+  viewer.classList.toggle('reading',reading);
+  $('#count').textContent=(reading?'Product Notes':'Work')+'　'+fmt(selected+1)+' / '+fmt(collection.length);
+  $('#label').textContent=entry.label;
+  $('#viewer-title').textContent=entry.name;
+  $('#cover').src=entry.image;
+  $('#cover').alt=entry.alt;
+  $('#prose').replaceChildren(...(entry.body||[entry.alt]).map(text=>{
+    const p=document.createElement('p');p.textContent=text;return p;
+  }));
+  $('#prev').textContent=reading?'←　上一篇':'←　上一张';
+  $('#next').textContent=reading?'下一篇　→':'下一张　→';
+  viewer.scrollTop=0;
+}
+function showViewer(group,i,source){
+  hidePeek();
+  previous=source;collection=group;selected=i;renderItem();
+  viewer.showModal();if(typeof sync==='function')sync();
+}
+function step(n){selected=(selected+collection.length+n)%collection.length;renderItem()}
+$('#next').onclick=()=>step(1);
+$('#prev').onclick=()=>step(-1);
+$('#close').onclick=()=>viewer.close();
+viewer.addEventListener('close',()=>{
+  previous?.focus({preventScroll:true});hidePeek();if(typeof sync==='function')sync();
+});
+viewer.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight')step(1);
+  if(e.key==='ArrowLeft')step(-1);
+});
+let targetX=0, targetY=0, x=0, y=0, anim=0;
+function follow(){
+  x+=(targetX-x)*.22;y+=(targetY-y)*.22;
+  peek.style.transform='translate3d('+x+'px,'+y+'px,0) rotate(-4deg)';
+  anim=Math.abs(targetX-x)+Math.abs(targetY-y)>.3?requestAnimationFrame(follow):0;
+}
+function point(e){
+  targetX=clamp(e.clientX+20,innerWidth*.49,innerWidth*.775-peek.offsetWidth);
+  targetY=clamp(e.clientY-peek.offsetHeight*.58,25,innerHeight-peek.offsetHeight-25);
+  if(!anim)anim=requestAnimationFrame(follow);
+}
+function hidePeek(){peek.hidden=true;cancelAnimationFrame(anim);anim=0}
+window.addEventListener('scroll',hidePeek,{passive:true});
+window.addEventListener('resize',hidePeek);
+motion.addEventListener('change',()=>{setRotation(motion.matches);hidePeek()});
+
+
 /* Page 2 (#products): staggered scroll reveal, pointer-tracking spotlight, real UI lightbox */
 (() => {
   const section = document.getElementById("products");
@@ -1352,7 +1604,7 @@ const notes = [
   });
 })();
 
-/* Page 2 -> Page 3 curtain: progress from #notes entering the viewport -> --notes-enter */
+/* Page 3 -> Page 4 curtain: progress from #notes entering the viewport -> --work-exit */
 (() => {
   const root = document.documentElement;
   const notes = document.getElementById("notes");
@@ -1361,11 +1613,11 @@ const notes = [
   let ticking = false;
   const update = () => {
     ticking = false;
-    if (reduce.matches) { root.style.setProperty("--notes-enter", "0"); return; }
+    if (reduce.matches) { root.style.setProperty("--work-exit", "0"); return; }
     const top = notes.getBoundingClientRect().top;
     const span = Math.max(1, innerHeight * 0.92);
     const p = Math.max(0, Math.min(1, 1 - top / span));
-    root.style.setProperty("--notes-enter", p.toFixed(4));
+    root.style.setProperty("--work-exit", p.toFixed(4));
   };
   const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
   addEventListener("scroll", request, { passive: true });
