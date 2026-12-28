@@ -662,3 +662,154 @@ nav{gap:14px;font-size:13px}nav a{gap:4px}
 /* Work 顶部栏：页码已移除，板块名保持居中，右侧旋转/视图按钮靠右 */
 #work .section-top{justify-content:flex-end}
 #work .section-top .category{position:absolute;left:50%;transform:translateX(-50%);margin-right:0}
+
+/* Page 3 · My Life：3 张竖图个人照片 */
+#work .tile{
+  width:calc(var(--unit) * .168);
+  aspect-ratio:3/4;
+  background:#121212;
+}
+#work .tile img{
+  object-fit:cover;
+  object-position:center 18%;
+  border:1px solid #ffffff2a;
+  box-shadow:0 18px 48px rgba(0,0,0,.45);
+}
+#work-title{
+  font-size:clamp(64px,8.4vw,132px);
+  letter-spacing:-.045em;
+  white-space:nowrap;
+  z-index:2;
+}
+#work.flat #orbit{
+  grid-template-columns:repeat(3,minmax(0,280px));
+  justify-content:center;
+  gap:36px 28px;
+}
+#work.flat .tile{
+  width:100%;
+  aspect-ratio:auto;
+}
+#work.flat .tile img,
+.flat .tile img{
+  aspect-ratio:3/4;
+  object-fit:cover;
+  object-position:center 18%;
+}
+#work.flat #work-title{
+  font-size:clamp(56px,8vw,112px);
+  text-align:center;
+  white-space:nowrap;
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+  #work .tile{width:calc(var(--unit) * .30)}
+  #work-title{font-size:clamp(48px,14vw,84px)}
+  #work.flat #orbit{grid-template-columns:minmax(0,320px);justify-content:center}
+  #work.flat #work-title{font-size:clamp(44px,13vw,72px)}
+}
+
+#work:not(.flat) #work-title{transform:translateY(-1.5svh)}
+
+
+/* My Life · 9 张竖图：3 张个人照片穿插 6 张电影海报 */
+#work .tile{
+  width:calc(var(--unit) * .128);
+  aspect-ratio:2/3;
+}
+#work .tile.photo img{object-position:center 20%}
+#work .tile.poster img{object-fit:cover;object-position:center}
+#work.flat #orbit{
+  grid-template-columns:repeat(3,minmax(0,240px));
+  justify-content:center;
+  gap:28px 22px;
+}
+#work.flat .tile img,
+.flat .tile img{
+  aspect-ratio:2/3;
+}
+#work.flat .tile.photo img{object-position:center 20%}
+#work.flat .tile.poster img{object-position:center}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+  #work .tile{width:calc(var(--unit) * .22)}
+  #work.flat #orbit{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+}
+
+#work .tile{width:calc(var(--unit) * .112)}
+
+#work .tile{width:calc(var(--unit) * .104)}
+
+@media (min-width:761px) and (min-aspect-ratio:4/5) {
+  #work.flat{padding-top:max(78px,10svh);padding-bottom:max(64px,8svh)}
+  #work.flat #work-title{font-size:clamp(48px,6vw,84px);margin:0 0 22px}
+  #work.flat #orbit{grid-template-columns:repeat(3,minmax(0,136px));gap:12px 18px}
+  #work.flat .tile::after{font-size:12px;margin-top:.35em}
+}
+
+
+
+
+/* My Life · 12 张：桌面 Grid 4×3，手机 2 列 */
+#work .tile.music img,
+#work.flat .tile.music img{object-fit:cover;object-position:center}
+@media (min-width:761px) and (min-aspect-ratio:4/5) {
+  #work.flat #orbit{grid-template-columns:repeat(4,minmax(0,128px));gap:12px 16px}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+  #work.flat #orbit{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+}
+
+/* Page 2 · 六个项目都展示真实界面，文字收成一句话 */
+#products .product-desc{margin-top:12px;line-height:1.7}
+#products .product-grid-featured .product-desc{max-width:36em}
+#products .product-grid-secondary .product-preview{margin:0 0 18px}
+#products .product-grid-secondary .product-meta{margin:0 0 10px}
+#products .product-grid-secondary .product-links{padding-top:18px}
+#products .product-grid-featured .product-links{padding-top:18px}
+@media(min-width:761px) and (min-aspect-ratio:4/5){
+  #products .product-grid-featured .product-card.featured>.product-links{grid-row:4}
+  #products .product-grid-featured .product-card.featured>.product-preview{grid-row:3/5}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+  #products .product-grid-secondary .product-preview{margin:0 0 16px}
+}
+
+
+/* My Life · 9 张：6 张电影海报 + 3 张音乐封面，桌面 Grid 3×3，手机 2 列 */
+@media (min-width:761px) and (min-aspect-ratio:4/5) {
+  #work.flat #orbit{grid-template-columns:repeat(3,minmax(0,136px));gap:12px 18px}
+}
+
+
+/* Page 3 · Taste：12 张（2 张胶片暗调个人照 + 6 张电影海报 + 4 张音乐封面），3D 环 30° 均分，桌面 Grid 4×3，手机 2 列 */
+#work .tile.photo img,
+#work .tile.is-portrait img,
+#work.flat .tile.photo img,
+#work.flat .tile.is-portrait img{
+  object-fit:cover;
+  object-position:center 20%;
+  filter:contrast(1.06) saturate(0.76) brightness(0.88) sepia(0.08);
+}
+#work .tile.photo:hover img,
+#work .tile.photo:focus-visible img,
+#work .tile.is-portrait:hover img,
+#work .tile.is-portrait:focus-visible img{
+  filter:contrast(1.06) saturate(0.76) brightness(0.94) sepia(0.08);
+}
+#work .tile.photo::before,
+#work .tile.is-portrait::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  aspect-ratio:2/3;
+  z-index:1;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 50% 38%, transparent 52%, rgba(12,8,6,.28) 100%);
+}
+@media (min-width:761px) and (min-aspect-ratio:4/5) {
+  #work.flat #orbit{grid-template-columns:repeat(4,minmax(0,128px));gap:12px 16px}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+  #work.flat #orbit{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+}

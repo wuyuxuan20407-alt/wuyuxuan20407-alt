@@ -2,19 +2,19 @@
 const work = $("#work"), viewer = $("#viewer"), peek = $("#peek");
 const front = () => !viewer.open && !document.hidden;
 const projects = [
-  ["01","余晖","雪峰映着粉色的晚霞"],
-  ["03","流银","弯曲的银色金属表面"],
-  ["07","极光","极光映在平静的湖面"],
-  ["06","错位","红色与奶油色几何构图"],
-  ["09","悬挑","阳光下的混凝土住宅"],
-  ["14","林间","晨雾中的森林"],
-  ["04","蓝调","蓝色背景上的运动鞋"],
-  ["08","云上","云海之上的岩石山峰"],
-  ["11","焰","红色织物的褶皱"],
-  ["12","镜湖","水面倒映着玻璃建筑"],
-  ["10","回环","黑白相间的流动条纹"],
-  ["13","轨迹","纸面上的红黑几何构图"]
-].map(([id,name,alt])=>({name,alt,image:'media/work/'+id+'.jpg',label:'AI 生成图集'}));
+  {name:"日常", alt:"星巴克敲电脑", image:"media/life/life-01.webp", label:"日常", kind:"photo"},
+  {name:"教父", alt:"《教父》电影海报", image:"media/life/movie-01-godfather.webp", label:"电影海报", kind:"poster"},
+  {name:"葡萄成熟时", alt:"陈奕迅《葡萄成熟时》专辑封面", image:"media/life/music-01-putao.webp", label:"音乐封面", kind:"music"},
+  {name:"肖申克的救赎", alt:"《肖申克的救赎》电影海报", image:"media/life/movie-02-shawshank.webp", label:"电影海报", kind:"poster"},
+  {name:"After Hours", alt:"The Weeknd《After Hours》专辑封面", image:"media/life/music-04-after-hours.webp", label:"音乐封面", kind:"music"},
+  {name:"阿甘正传", alt:"《阿甘正传》电影海报", image:"media/life/movie-03-forrest-gump.webp", label:"电影海报", kind:"poster"},
+  {name:"夜晚", alt:"夜景黑羽绒服", image:"media/life/life-02.webp", label:"夜晚", kind:"photo"},
+  {name:"杀死那个石家庄人", alt:"万能青年旅店《杀死那个石家庄人》专辑封面", image:"media/life/music-02-shijiazhuang.webp", label:"音乐封面", kind:"music"},
+  {name:"绿皮书", alt:"《绿皮书》电影海报", image:"media/life/movie-04-green-book.webp", label:"电影海报", kind:"poster"},
+  {name:"奥德赛", alt:"《奥德赛》电影海报", image:"media/life/movie-05-odyssey.webp", label:"电影海报", kind:"poster"},
+  {name:"绅士", alt:"薛之谦《绅士》专辑封面", image:"media/life/music-03-shenshi.webp", label:"音乐封面", kind:"music"},
+  {name:"楚门的世界", alt:"《楚门的世界》电影海报", image:"media/life/movie-06-truman-show.webp", label:"电影海报", kind:"poster"}
+];
 
 const notes = [
   {
@@ -1178,8 +1178,9 @@ const tau = Math.PI * 2;
 projects.forEach((p, i) => {
   const card = document.createElement("button"),
     img = new Image();
-  card.className = "tile";
-  card.setAttribute("aria-label", p.name);
+  card.className = "tile " + (p.kind || "photo") + (p.kind === "photo" ? " is-portrait" : "");
+  if (p.kind === "photo") card.dataset.kind = "portrait";
+  card.setAttribute("aria-label", String(i + 1).padStart(2, "0") + "　" + p.name);
   img.alt = p.alt;
   img.loading = "lazy";
   img.src = p.image;
@@ -1194,10 +1195,7 @@ projects.forEach((p, i) => {
   });
   card.addEventListener("focus", () => {
     if (!flat && card.matches(":focus-visible")) {
-      focused = true;
-      velocity = 0;
-      spin = (-(i - 1) * tau) / projects.length;
-      position();
+      focused = false;
     }
   });
 });
@@ -1210,24 +1208,29 @@ orbit.addEventListener("pointerleave", () => (hover = false));
 function position() {
   if (flat) return;
   // Coordinates on a tilted spherical band, projected in a shared perspective.
-  const radius = unit * 0.393,
-    amp = Math.min(
-      work.clientHeight * 0.235,
-      unit * (narrow.matches ? 0.296 : 0.172),
-    );
+  const portrait = true;
+  const radius = unit * (portrait ? (narrow.matches ? 0.36 : 0.365) : 0.393),
+    amp = portrait
+      ? Math.min(work.clientHeight * (narrow.matches ? 0.24 : 0.235), unit * (narrow.matches ? 0.32 : 0.19))
+      : Math.min(
+          work.clientHeight * 0.235,
+          unit * (narrow.matches ? 0.296 : 0.172),
+        );
   for (let i = 0; i < cards.length; i++) {
     const a = spin + ((i - 1) * tau) / cards.length;
     const s = Math.sin(a),
       c = Math.cos(a),
       card = cards[i];
     const x = radius * s,
-      y = amp * (c - 0.29) + unit * (0.016 * Math.sin(i * 2.3) + 0.016 * s);
+      y = portrait
+        ? amp * (c + 0.10) - unit * 0.012 + unit * 0.006 * s
+        : amp * (c - 0.29) + unit * (0.016 * Math.sin(i * 2.3) + 0.016 * s);
     const z = radius * c;
     // Keep the back hemisphere facing the viewer, while the sides foreshorten.
-    const turn = (a * 180) / Math.PI + (c < radius / (unit * 1.23) ? 180 : 0);
+    const turn = portrait ? Math.sin(a) * 16 : (a * 180) / Math.PI + (c < radius / (unit * 1.23) ? 180 : 0);
     card.style.transform =
       "translate(-50%,-50%) perspective(" +
-      unit * 1.23 +
+      unit * (portrait ? 2.15 : 1.23) +
       "px) translate3d(" +
       x +
       "px," +
@@ -1237,14 +1240,16 @@ function position() {
       "px) rotateY(" +
       turn +
       "deg) rotateZ(" +
-      (3 * Math.cos(i * 4) + 4 * s * c) +
-      "deg)";
+      (portrait ? 1.2 * s * c : (3 * Math.cos(i * 4) + 4 * s * c)) +
+      "deg)" +
+      (portrait ? " scale(" + (1.10 - 0.16 * ((c + 1) / 2)) + ")" : "");
     card.style.zIndex = c > 0.07 ? 3 : 1;
     card.style.opacity = String(0.89 + 0.11 * c);
   }
 }
 function layout() {
-  unit = parseFloat(getComputedStyle(cards[0]).width) / 0.138;
+  const declared = parseFloat(getComputedStyle(work).getPropertyValue("--unit"));
+  unit = Number.isFinite(declared) && declared > 0 ? declared : work.clientWidth;
   position();
 }
 function view(grid) {
@@ -1258,7 +1263,7 @@ function view(grid) {
   if (!flat) layout();
 }
 const supportsOrbit =
-  CSS.supports("perspective", "900px") && projects.length >= 6;
+  CSS.supports("perspective", "900px") && projects.length >= 3;
 toggle.hidden = !supportsOrbit;
 const fallback = () => motion.matches || !supportsOrbit;
 view(fallback());
@@ -1267,23 +1272,47 @@ motion.addEventListener("change", () => view(fallback()));
 new ResizeObserver(() => {
   if (!flat) layout();
 }).observe(orbit);
-new IntersectionObserver(
-  ([e]) => {
-    visible = e.isIntersecting;
-  },
-  { threshold: 0.06 },
-).observe(work);
+function notesFullyCovering() {
+  const notes = document.getElementById("notes");
+  return !!notes && notes.getBoundingClientRect().top <= 2;
+}
+function workStillOnScreen() {
+  const r = work.getBoundingClientRect();
+  return r.bottom > 8 && r.top < innerHeight - 8;
+}
+function syncOrbitVisibility() {
+  // #work is sticky, so it can remain intersecting while #notes covers it.
+  // Keep the orbit alive until #notes fully occupies the viewport.
+  visible = workStillOnScreen() && !notesFullyCovering();
+}
+new IntersectionObserver(() => syncOrbitVisibility(), { threshold: [0, 0.01, 1] }).observe(work);
+addEventListener("scroll", syncOrbitVisibility, { passive: true });
+addEventListener("resize", syncOrbitVisibility);
+syncOrbitVisibility();
 
 function rotate(now) {
   const dt = Math.min(40, now - lastTick);
   lastTick = now;
-  if (visible && !stopped && front() && !flat && !drag && !focused) {
-    const base = stopped || hover ? 0 : 0.000116;
+  syncOrbitVisibility();
+  // Pause only for user pause, open viewer, notes fully covering, hidden tab,
+  // reduced motion, grid view, or an active drag. Hover/focus must not stop it.
+  const allow =
+    visible &&
+    !stopped &&
+    front() &&
+    !flat &&
+    !drag &&
+    !motion.matches &&
+    !notesFullyCovering();
+  if (allow) {
+    const base = 0.000116;
     velocity += (base - velocity) * (1 - Math.exp(-dt / 300));
     if (Math.abs(velocity) > 0.0000001) {
       spin += velocity * dt;
       position();
     }
+  } else if (!drag) {
+    velocity = 0;
   }
   requestAnimationFrame(rotate);
 }
@@ -1342,7 +1371,7 @@ let collection, selected, previous;
 function renderItem(){
   const entry=collection[selected], reading=collection===notes;
   viewer.classList.toggle('reading',reading);
-  $('#count').textContent=(reading?'Product Notes':'Work')+'　'+fmt(selected+1)+' / '+fmt(collection.length);
+  $('#count').textContent=(reading?'Product Notes':'Taste')+'　'+fmt(selected+1)+' / '+fmt(collection.length);
   $('#label').textContent=entry.label;
   $('#viewer-title').textContent=entry.name;
   $('#cover').src=entry.image;
