@@ -813,3 +813,7 @@ nav{gap:14px;font-size:13px}nav a{gap:4px}
 @media(max-width:760px),(max-aspect-ratio:4/5){
   #work.flat #orbit{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
 }
+
+/* 全站淡星空背景（starfield.js）：星空 canvas 固定在最底层；后三屏底色改透明，只保留原来的竖向网格线 */
+#site-stars{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0}
+#products,#work,#notes{background-color:transparent;background-image:linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-position:var(--edge) 0;background-size:15.8vw 100%;background-repeat:repeat}
