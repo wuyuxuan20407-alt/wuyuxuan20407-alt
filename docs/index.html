@@ -256,6 +256,7 @@ nav svg{height:.8em;width:.8em}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="portfolio.css?v=13">
+<link rel="stylesheet" href="hero-opt.css?v=14">
 </head>
 <body>
 <main>
@@ -266,6 +267,10 @@ nav svg{height:.8em;width:.8em}
     <canvas id="ascii-band"></canvas>
     <div class="hero-band-fade"></div>
   </div>
+  <div id="planet-3d-wrap" class="hero-planet-3d" aria-hidden="true">
+    <canvas id="planet-3d"></canvas>
+  </div>
+  <div class="hero-text-scrim" aria-hidden="true"></div>
 
   <header>
     <img class="mark" src="media/mark.svg" alt="">
@@ -276,7 +281,7 @@ nav svg{height:.8em;width:.8em}
     <p class="hero-eyebrow">Yuxuan Wu · AI Product Manager</p>
     <div class="hero-title-wrap">
       <h1 class="sr-only">Hello，我是 吴宇璇</h1>
-      <canvas id="particle-text" aria-hidden="true"></canvas>
+      <canvas id="particle-text" data-align="left" aria-hidden="true"></canvas>
       <div class="hero-title-fallback" aria-hidden="true">
         <span class="hello">Hello</span>
         <span class="name">我是 <span>吴宇璇</span></span>
@@ -287,6 +292,8 @@ nav svg{height:.8em;width:.8em}
       <a class="hero-cta" href="#products">浏览 AI 产品 <span class="arrow" aria-hidden="true">↓</span></a>
     </div>
   </div>
+
+  <a class="hero-credit" href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Saturn texture © Solar System Scope · CC BY 4.0</a>
 
   <footer class="hero-footer">
     <div class="details"><i></i>@wuyuxuan20407-alt</div>
@@ -459,6 +466,7 @@ nav svg{height:.8em;width:.8em}
 </dialog>
 <script>const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.max(a,Math.min(v,b)),motion=matchMedia('(prefers-reduced-motion: reduce)'),narrow=matchMedia('(max-width:760px),(max-aspect-ratio:4/5)');</script>
 <script src="hero-fx.js"></script>
+<script type="module" src="hero-opt.js?v=14"></script>
 <script src="portfolio.js?v=13"></script>
 </body>
 </html>

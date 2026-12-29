@@ -247,26 +247,39 @@
     const fontStack =
       "Inter, -apple-system, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif";
 
+    const alignLeft = textCanvas.dataset.align === "left";
+
     // Line 1: "Hello" (warm gold accent)
-    const helloSize = Math.round(Math.max(24, Math.min(34, tw * 0.036)));
+    const helloSize = alignLeft
+      ? Math.round(Math.max(22, Math.min(32, tw * 0.052)))
+      : Math.round(Math.max(24, Math.min(34, tw * 0.036)));
     const helloY = Math.round(th * 0.24);
     octx.font = `600 ${helloSize}px ${fontStack}`;
-    octx.textAlign = "center";
+    octx.textAlign = alignLeft ? "left" : "center";
     octx.fillStyle = "#ffffff";
-    octx.fillText("H e l l o", tw / 2, helloY);
+    octx.fillText("H e l l o", alignLeft ? 2 : tw / 2, helloY);
 
     // Line 2: "我是 吴宇璇" ("我是 " in ivory, "吴宇璇" in warm gold)
-    const mainSize = Math.round(Math.max(54, Math.min(84, tw * 0.088)));
+    let mainSize = alignLeft
+      ? Math.round(Math.max(50, Math.min(78, tw * 0.132)))
+      : Math.round(Math.max(54, Math.min(84, tw * 0.088)));
     const mainY = Math.round(th * 0.67);
-    octx.font = `700 ${mainSize}px ${fontStack}`;
-    octx.textAlign = "left";
-
     const prefix = "我是 ";
     const name = "吴宇璇";
+    octx.font = `700 ${mainSize}px ${fontStack}`;
+    if (alignLeft) {
+      const measured = octx.measureText(prefix + name).width;
+      if (measured > tw - 8) {
+        mainSize = Math.max(40, Math.floor(mainSize * ((tw - 8) / measured)));
+        octx.font = `700 ${mainSize}px ${fontStack}`;
+      }
+    }
+    octx.textAlign = "left";
+
     const prefixW = octx.measureText(prefix).width;
     const nameW = octx.measureText(name).width;
     const totalW = prefixW + nameW;
-    const startX = (tw - totalW) / 2;
+    const startX = alignLeft ? 0 : (tw - totalW) / 2;
     const splitX = startX + prefixW;
 
     octx.fillText(prefix + name, startX, mainY);
